@@ -1,0 +1,23 @@
+{
+  "numpy_rasterio": {
+    "total_s_median": 1.4388732390000314,
+    "per_scene_ms": 47.962441300001046,
+    "ndvi_mean_first3": [
+      0.16556641404716754,
+      0.2947895463807768,
+      0.2784898998003388
+    ]
+  },
+  "capillary": {
+    "total_s_median": 1.57060307200004,
+    "per_scene_ms": 52.35343573333466,
+    "ndvi_mean_first3": [
+      0.09452952431855106,
+      0.14380131904183918,
+      0.15114903988214098
+    ]
+  },
+  "max_abs_ndvi_diff_first3": 0.15098822733893763,
+  "peak_rss_mb_python_process": 90.14453125,
+  "capillary_binary_bytes": 608904
+}
