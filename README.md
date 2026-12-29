@@ -64,14 +64,39 @@ interpreter startup (stated openly). See `benchmarks/`.
 | Capillary CLI (608,904-byte binary) | 52.4 |
 
 Honest verdict: **Capillary is not faster than NumPy on this workload
-today** — about 1.6× slower than raw-DN NumPy per scene including process
-startup. Note also a semantic difference found by the benchmark:
-Capillary's NDVI is computed on raw DN, while scaled-reflectance NDVI
-differs by up to 0.15 in scene mean. Values match raw-DN NumPy exactly.
+today.** The benchmark also found a semantic bug: Capillary's NDVI was
+computed on raw DN, while scaled-reflectance NDVI differs by up to 0.15
+in scene mean (Landsat C2 L2 offset does not cancel). **Fixed
+2026-12-29**: `capillary ndvi --landsat` (or `--scale/--offset`) applies
+calibration first; scene means now match NumPy to 4.4e-16. Rerun:
+NumPy 55.6 ms/scene, Capillary CLI 69.1 ms/scene including startup.
+
+## Heavy JEPA: BloodTorch vs PyTorch CPU (2026-12-29)
+
+Identical architecture/data/steps both sides: MLP 768→1536×3→1024
+(7.48M params), batch 256, 200 Adam steps, 16-step contiguous gap,
+23,520 train / 3,920 test windows. Full numbers and caveats (shared,
+throttled VM) in `benchmarks/heavy_results.json`.
+
+- Gap RMSE: Blood NDVI 0.102 / CWC 0.224, PyTorch 0.100 / 0.214,
+  linear interpolation 0.130 / 0.272. **Both beat interpolation on the
+  long gap** — the locked criterion is met at this gap length.
+- Dense compute: PyTorch CPU is far faster (735 vs 12,187 ms/step in
+  the throttled run; 422 vs 3,759 ms/step unthrottled). The claim
+  "PyTorch could not run this on CPU" is false for this workload.
+- Blood's real advantages here: 335 KB binary vs 858 MB torch package,
+  peak RSS 380 vs 604 MB, and startup+data-load ~0.5 s vs ~4-6 s
+  torch import on this machine.
+- Many-small-models (49 fields × 200 steps, batch 8, hidden 128):
+  PyTorch 48.0 s vs BloodTorch 87.0 s. Dispatch advantage does not
+  overcome slower matmul kernels at this size.
 
 ## Layout
 
 - `src/jepa_prototype.py` — NumPy reference JEPA, runnable today
+- `src-blood/main.blood` — BloodTorch heavy JEPA trainer (+ `small` mode);
+  `tensor/module/kernels.blood` are a vendored BloodTorch snapshot
+  (commit 8a5f19c) so the repo builds standalone
 - `benchmarks/` — Capillary vs NumPy benchmark and results
 - `docs/DESIGN.md` — architecture and Blood/BloodTorch port plan
 - `todo.md` — roadmap

@@ -1,7 +1,7 @@
 {
   "numpy_rasterio": {
-    "total_s_median": 1.4388732390000314,
-    "per_scene_ms": 47.962441300001046,
+    "total_s_median": 1.667362699000023,
+    "per_scene_ms": 55.5787566333341,
     "ndvi_mean_first3": [
       0.16556641404716754,
       0.2947895463807768,
@@ -9,15 +9,15 @@
     ]
   },
   "capillary": {
-    "total_s_median": 1.57060307200004,
-    "per_scene_ms": 52.35343573333466,
+    "total_s_median": 2.0715981220000685,
+    "per_scene_ms": 69.05327073333561,
     "ndvi_mean_first3": [
-      0.09452952431855106,
-      0.14380131904183918,
-      0.15114903988214098
+      0.16556641404716735,
+      0.29478954638077637,
+      0.2784898998003389
     ]
   },
-  "max_abs_ndvi_diff_first3": 0.15098822733893763,
-  "peak_rss_mb_python_process": 90.14453125,
-  "capillary_binary_bytes": 608904
+  "max_abs_ndvi_diff_first3": 4.440892098500626e-16,
+  "peak_rss_mb_python_process": 90.6796875,
+  "capillary_binary_bytes": 800208
 }

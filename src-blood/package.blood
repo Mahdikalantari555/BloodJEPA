@@ -1,0 +1,6 @@
+Package {
+    name: "bloodjepa"
+    version: "0.1.0"
+    entry: "bloodjepa.main"
+    caps: [.Env, .Fs, .Stdio, .Scheduler]
+}

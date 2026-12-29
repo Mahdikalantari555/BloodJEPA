@@ -2,7 +2,8 @@
 
 Workload (identical inputs, identical output): for each scene, read nir08.tif
 and red.tif, compute NDVI = (nir-red)/(nir+red) over valid pixels, report the
-mean. Capillary does this in its own binary (`capillary ndvi`); the Python
+mean. Capillary does this in its own binary (`capillary ndvi --landsat`,
+which applies the C2 L2 scale/offset before NDVI); the Python
 side does it with rasterio + numpy. Both are timed end-to-end per scene,
 including process startup for Capillary and interpreter-side read+compute
 for Python (interpreter startup excluded, stated openly).
@@ -41,7 +42,7 @@ def numpy_ndvi_mean(scene: Path) -> float:
 
 def capillary_ndvi_mean(binary: str, scene: Path) -> float:
     out = subprocess.run(
-        [binary, "ndvi", str(scene / "nir08.tif"), str(scene / "red.tif")],
+        [binary, "ndvi", str(scene / "nir08.tif"), str(scene / "red.tif"), "--landsat"],
         capture_output=True, text=True, check=True,
     ).stdout
     return float(json.loads(out)["mean"])
